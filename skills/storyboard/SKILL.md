@@ -56,6 +56,7 @@ Get these before planning; if missing, ask (max 3 questions):
 
 ## Step 1 — lock the story
 
+For a ready-made skeleton with a camera move per beat, see `beat-banks.md`.
 Call `narrative-structure`: pick the framework by format+runtime, fill beats, run
 the And/But/Therefore test, map the value shift. Output = an ordered **beat sheet**.
 Do not proceed on a beat sheet that fails the failure tests.

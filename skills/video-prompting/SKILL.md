@@ -58,6 +58,9 @@ Two companion files turn "make it more cinematic" into a repeatable recipe:
   (skin pores, lens artifacts, camera weight, motivated light, atmosphere). The
   drop-in *realism suffix* + *anti-AI negative block* live here. Genre-agnostic —
   rides under every shot.
+- **`vocabulary.md`** — every ready-made phrase the dashboard offers (shot
+  sizes, 26 camera moves, lenses, stocks, light, grades, effects, score), so
+  the same prompt can be built here without the app.
 - **`genre-packs.md`** — **swappable look packs** on top of that spine (33,
   grouped: *photoreal* genres, *material/toy*, *animation/illustrated*, and
   director *signature* looks — e.g. fantasy, action, horror, scifi, noir,

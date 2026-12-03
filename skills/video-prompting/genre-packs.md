@@ -203,6 +203,35 @@ live in `packs.py`.
 - **nolan** (`action`) — 65mm/IMAX, practical effects, documentary handheld, grounded, minimal CGI. *(Dunkirk, Oppenheimer)*
 - **snyder** (`action`) — desaturated-vivid, blue-vs-orange, speed-ramp slow-mo, hard rim, backlit haze. *(300, Man of Steel)*
 
+## Commercial packs  · Seedance `genre=commercial`
+
+For products, food and brand graphics. These replace the human-skin realism
+detail; do not add skin or face wording to them.
+
+### Product hero
+**Suffix:** *Clean studio product commercial. Seamless sweep backdrop, soft
+boxlight key with controlled speculars and gentle gradient falloff, crisp macro
+detail, shallow depth of field, premium glossy finish, accurate label and true
+material color, tasteful contact shadow.*
+**Negatives:** *no warped or melted edges, no garbled text or logos, no
+impossible reflections, no cluttered background, no human skin texture.*
+
+### Food / tabletop
+**Suffix:** *Appetizing food commercial, warm directional key with soft fill,
+glossy fresh highlights, rising steam and condensation beads, shallow macro
+focus, clean styled tabletop, rich saturated natural food color.*
+**Negatives:** *no plastic or fake food, no garbled text, no messy spills, no
+human skin texture, no unappetizing grey tones.*
+
+### Logo / motion-graphic
+**Suffix:** *Sleek motion-graphic brand reveal, clean negative space, controlled
+gradient lighting, crisp geometric forms, smooth premium animation, minimal
+high-end finish.*
+**Negatives:** *no warped text, no jpeg artifacts, no clutter, no photoreal
+skin, no busy background.*
+No realism spine and no 35mm capture line on this one: it is a graphic, not a
+photograph.
+
 ## Choosing & combining
 
 - **One pack per shot.** Mixing two genres usually gets neither (same rule as one
