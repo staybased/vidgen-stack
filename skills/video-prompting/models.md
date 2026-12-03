@@ -3,6 +3,34 @@
 Pick by job, not habit. The craft layer (SKILL.md) is the same for all;
 this file is the per-model quirks. **Keep current as models ship.**
 
+## Late-2026 update (checked December 2026)
+
+The table below was written mid-2026. Since then:
+
+| Model | What changed | Confidence |
+|---|---|---|
+| **Seedance 2.5** (ByteDance) | 4–30 s per pass, whole-second timestamps, far more reference slots, video edit and extension. See `seedance-director/references/seedance-2-5.md`. | first three points are from the official guide |
+| **Kling 4.0** (Kuaishou) | announced 28 Sep 2026: up to 30 s per pass (3.0 was 3–15 s), stereo audio, multilingual lip sync, up to 10 keyframes, reported 10 reference images / 7 subjects, a lighter Flash variant | Kling's own posts; rollout was staged, so check availability |
+| **Wan 3.0** (Alibaba) | hosted launch August 2026, 30 s clips at a lower price | **no public weights or license** as of November 2026. The newest open Wan models are still the 2.2 family (Apache 2.0) |
+| **MiniMax H3** | successor to Hailuo; reviewers pick it for reference consistency | third-party comparisons only |
+| **Veo 3.1** (Google) | still the pick for short cinematic shots with sound | no newer version found |
+| **Sora 2** (OpenAI) | one source lists the API as shut down on 24 Sep 2026; another says it is still winding down | conflicting; do not plan a project on it |
+
+Practical effect on this skill:
+
+- For anything over 15 s in one take, target Seedance 2.5 or Kling 4.0 and
+  write the prompt as timed stages, not one paragraph.
+- "Open-source / self-host" still means Wan 2.2, LTX-Video, HunyuanVideo or
+  CogVideoX. Wan 3.0 is not self-hostable.
+- Vendor blogs wrote most of the rankings found. Treat "best model" claims as
+  a starting point and test your own shot.
+
+Sources: [Kling 4 vs 3](https://kling.ai/blog/kling-4-vs-3) ·
+[The Decoder on Kling 4.0](https://the-decoder.com/kling-ai-drops-version-4-0-with-stereo-audio-multilingual-lip-sync-and-a-lighter-flash-variant/) ·
+[Is Wan 3.0 open source?](https://kenerateai.com/blogs/is-wan-3-0-open-source) ·
+[WaveSpeed model comparison](https://wavespeed.ai/blog/posts/ai-video-generation-models-2026/) ·
+[BytePlus Seedance 2.5 guide](https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide)
+
 ## Video models
 
 | Model | Origin / lang | Best at | Native audio | Notes |

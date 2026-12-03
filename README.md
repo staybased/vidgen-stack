@@ -4,8 +4,8 @@ A script-to-prompt stack for AI video. Two parts that work together:
 
 - **`studio/`** — vidgen-studio, a local dashboard that turns a few plain fields
   into a film-language prompt for Seedance, Kling, Veo or Hailuo.
-- **`skills/`** — 13 Claude Code skills that cover the craft before the prompt:
-  script, story bible, sets, sound, storyboard, camera.
+- **`skills/`** — 15 Claude Code skills that cover the craft around the prompt:
+  script, story bible, sets, sound, storyboard, camera, and fixing a bad render.
 
 The stack plans, composes and reviews. It never spends a generation credit on
 its own: you copy the finished prompt into your video tool and press Generate.
@@ -99,6 +99,8 @@ chain in order, stopping for your approval after each step.
 | Sound | `spatial-audio` | sound bible |
 | Shots | `storyboard` | `storyboard-<slug>.md`, which the dashboard imports |
 | Prompt | `video-prompting`, `seedance-director` | the final prompt per shot |
+| Check | `prompt-doctor` | pre-flight checklist, filter wording, symptom-to-fix table |
+| Reference clip | `reverse-prompt` | a shot list and prompt from a video you want to match |
 | Reference | `cinematography` | 12 modules on cameras, lenses, light, stock and grade |
 
 The sets and sound steps are for multi-shot pieces. Single shots and most ads
@@ -114,6 +116,11 @@ studio/            the dashboard (FastAPI + SQLite + plain JS, no build step)
 skills/            the Claude Code skills
 install-skills.sh
 ```
+
+## More
+
+[RESOURCES.md](RESOURCES.md) lists open-source prompt libraries, skills and
+post-production tools that pair with this stack.
 
 ## License
 

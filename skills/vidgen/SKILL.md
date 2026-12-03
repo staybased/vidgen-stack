@@ -78,6 +78,8 @@ target.
      seedance-director owns assembly; else video-prompting). Apply the realism
      spine + the right genre/commercial pack; attach the control frame as the i2v
      seed where available.
+   - Run `prompt-doctor` pre-flight on each prompt (budget, references, locks,
+     filter wording).
    - **Review + LOCK every prompt.** *Checkpoint: the locked prompt set.*
 6. **⛔ CREDIT GATE.** Present the full locked set. **Stop.** Only on an explicit
    "go" (and, for a series, only once the whole season is locked) does anyone
@@ -102,4 +104,5 @@ assembles the clips + the `sound-bible` mix.
 `casting-director` (seed) · `production-design` + `spatial-architect`/`-engineer`/
 `-audio` (where/build/sound) · `storyboard` (shots) · `video-prompting` +
 `seedance-director` (prompt) · `cinematography` (camera/lens/light reference) ·
-`vidgen-studio` app (compose + copy).
+`prompt-doctor` (pre-flight + fixing a bad render) · `reverse-prompt` (start
+from a reference clip) · `vidgen-studio` app (compose + copy).

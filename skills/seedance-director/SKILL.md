@@ -11,6 +11,8 @@ Turn a plain idea ("a hooded warrior fights a titan on a rooftop, anime-style ac
 
 > **Stack context.** This skill assumes Seedance 2.0 is used through the **Higgsfield web UI** (higgsfield.ai/ai/video) — on unlimited plans the API/CLI is blocked for Seedance, so prompts are pasted in by hand. The "one reliable @video1 slot / up to 9 @image slots" reality below is the **web UI**. The **vidgen-studio** app (`studio/` in this repo) composes the prompt; you copy it across. This skill owns the Seedance *director* craft; `video-prompting` owns the universal formula; `cinematography` owns camera/lens/light/stock knowledge; `realism.md`/`genre-packs.md` own the look layers. Cross-link, don't duplicate.
 
+> **Seedance 2.5:** this skill was written against 2.0. For 2.5 (30-second takes, timestamps, more references) read `references/seedance-2-5.md` first.
+
 > **Routing (which assembler owns the prompt):** if the target model is **Seedance 2.0**, THIS skill owns assembly and calls `video-prompting` only for the universal layer order. For any other model, `video-prompting` owns it. Don't run both and guess which wins.
 
 ## Step 0 — Plan the assets (multi-reference projects)
