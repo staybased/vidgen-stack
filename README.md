@@ -114,3 +114,7 @@ studio/            the dashboard (FastAPI + SQLite + plain JS, no build step)
 skills/            the Claude Code skills
 install-skills.sh
 ```
+
+## License
+
+[MIT](LICENSE)
