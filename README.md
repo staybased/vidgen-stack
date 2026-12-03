@@ -6,9 +6,6 @@ bible, sets, sound, storyboard, prompt, checks, and the final edit.
 The skills plan, write and review. They never spend a generation credit on
 their own: you approve the locked prompts, then generate.
 
-An optional local dashboard (`studio/`) builds the same prompts by clicking.
-The skills do not need it.
-
 ## Install
 
 ```bash
@@ -51,83 +48,6 @@ What the prompt skills carry:
 - **Realism by subject**: skin detail for people, fur for animals, materials
   for products.
 - **Model notes** through late 2026: Seedance 2.5, Kling 4.0, Veo 3.1, Wan.
-
-## The dashboard (optional)
-
-![vidgen-studio](docs/studio.jpeg)
-
-```bash
-cd studio && ./run.sh          # → http://127.0.0.1:8765
-```
-
-The first run builds a `.venv` and installs FastAPI. Needs Python 3.10+ and
-macOS or Linux. "Reveal in Finder" is macOS only.
-
-| View | What it does |
-|---|---|
-| **Studio** | Fill in Story fields, pick a look, and watch the prompt build live. Copy it, or export `.txt` / `.json`. |
-| **Scene Runner** | Open a project folder and get one card per shot: the prompt, its reference images, a free preview still, and a timer that chimes when a generation should be done. |
-| **Library** | Every saved run as a card. Click one to load it back and fork it. |
-| **Director** | A chat drawer where Claude rewrites the prompt and sets the controls for you. |
-
-What the prompt builder knows:
-
-- **36 look packs** in five groups: photoreal, material (clay, brick, paper),
-  animation, director signatures, and commercial (product, food, logo).
-- **24 chip groups**: shot size, camera move, lens, film stock, lighting,
-  weather, color grade, finish, score and more.
-- **Subject-aware realism**: skin detail for people, fur for animals, materials
-  for products. It detects the subject type or you set it.
-- **Multi-shot montage**: build a shot list by hand, load a story structure, or
-  import a storyboard `.md` from the `storyboard` skill.
-- **Chinese output** for Kling, Seedance and Wan, which follow Chinese prompts
-  more closely and fit more into their word limit.
-- **Word limits per model**: the meter turns red when a prompt is too long, and
-  Kling and Hailuo prompts are trimmed automatically.
-
-### Optional tools
-
-The prompt builder works with none of these. Each one switches on a feature.
-`/api/health` shows which ones the app found.
-
-| Tool | Switches on | Setting |
-|---|---|---|
-| [Claude Code](https://claude.com/claude-code) CLI | Director chat, prompt rewrite, Chinese translation | `VIDGEN_CLAUDE_CLI` |
-| grok CLI | Free preview stills in Scene Runner | `VIDGEN_GROK_CLI` |
-| Ollama (`qwen2.5-coder:14b`) | Offline fallback for translation | — |
-| Higgsfield CLI | Generating from the app instead of by hand | — |
-
-Other settings: `VIDGEN_PORT` (default `8765`), `VIDGEN_PROJECTS_ROOT` (where
-Scene Runner looks for projects, default `~/vidgen-projects`),
-`VIDGEN_LOG_LEVEL`.
-
-### A Scene Runner project
-
-```
-~/vidgen-projects/my-short/
-  BIBLE.md              character and look anchors
-  prompts-my-short.md   one "## Shot N — title" section per shot
-  refs/                 reference images named in each shot's seed line
-```
-
-### Tests
-
-```bash
-cd studio
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest        # 129 tests, under a second
-```
-
-## Layout
-
-```
-skills/            the Claude Code skills
-install-skills.sh
-studio/            the optional dashboard (FastAPI + SQLite + plain JS, no build step)
-  pipeline/        its prompt engine: packs, chips, story structures, Higgsfield wrapper
-  static/          the UI
-  tests/
-```
 
 ## More
 

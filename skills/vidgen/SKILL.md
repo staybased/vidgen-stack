@@ -80,8 +80,6 @@ target.
    - Run `prompt-doctor` pre-flight on each prompt (budget, references, locks,
      filter wording).
    - **Review + LOCK every prompt.** *Checkpoint: the locked prompt set.*
-   - Optional: the `studio/` dashboard in this repo builds the same prompts by
-     clicking, and imports the storyboard `.md`. Nothing here depends on it.
 6. **⛔ CREDIT GATE.** Present the full locked set. **Stop.** Only on an explicit
    "go" (and, for a series, only once the whole season is locked) does anyone
    generate. Even on an unlimited plan the gate stands — the human decides when

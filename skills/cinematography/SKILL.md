@@ -16,8 +16,8 @@ description: >-
   thirds, 180-degree line, Dutch angle, depth); crew roles and the
   capture-to-finish pipeline; and genre/era/DP signature looks (noir, neon-noir,
   teal-orange, Deakins, Villeneuve, Wong Kar-wai, Fincher, Kubrick, Malick,
-  Snyder). Also use to ground or correct cinematography vocabulary, and to support
-  the vidgen-studio video tool (chip axes, defaults, token mappings). Each module
+  Snyder). Also use to ground or correct cinematography vocabulary, and to back
+  the phrase book in `video-prompting/vocabulary.md`. Each module
   ends with an AI-prompt-token section flagging what Seedance/Kling/Veo/Sora
   honor, distort, or ignore. Detail lives in the 12 modules; pair with the
   video-prompting skill for prompt assembly.
@@ -72,7 +72,6 @@ there.
 | `realism.md` axes' *underlying physics* (why pores/halation/parallax sell real) | `realism.md` / `genre-packs.md` — the drop-in suffixes & swappable look packs |
 
 Use this skill to **decide and justify** a cinematographic choice; use
-`video-prompting` to **write the prompt that delivers it**. For the vidgen-studio
-tool, this knowledge base is the source of truth for chip axes (shot size, lens,
-move, shutter look, stock), the 35mm-film default, and the per-model token routing
-already wired through `packs.py` / `chips.py` / `prompt_build.py`.
+`video-prompting` to **write the prompt that delivers it**. For the
+`video-prompting` phrase book, this knowledge base is the source of truth for its groups (shot size, lens,
+move, shutter look, stock), the 35mm-film default, and the per-model token routing.

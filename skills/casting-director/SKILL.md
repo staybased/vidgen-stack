@@ -75,10 +75,8 @@ Real casting auditions many and picks few. Always:
 3. **Pick the strongest** (hottest + most real + on-character).
 4. Promote the winner to the canonical avatar / seed.
 
-## Production hooks
-- `pipeline/casting.json` — per-character heritage + face_shape + age + casting note.
-- `pipeline/recast.py` — builds this prompt; `--variants N <slugs>` for the audition.
-- `pipeline/charsheet.py` — 4-view turnaround once a face is chosen.
+## Downstream
+- Once a face is chosen, make a 4-view turnaround of it.
 - Avatars are the i2v seeds, so the casting bar propagates to every shot downstream.
 
 ## Polish checklist (before locking a cast member)

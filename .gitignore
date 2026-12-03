@@ -31,7 +31,4 @@ checkpoints/
 *.sqlite
 *.db
 
-# local runtime data
-studio/uploads/
-studio/outputs/
 .pytest_cache/

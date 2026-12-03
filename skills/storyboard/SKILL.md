@@ -40,10 +40,6 @@ brief
 > across cuts. The single-shot linear path skips it entirely. When used, the
 > `spatial-engineer` control frames become the per-shot i2v init images at step 7,
 > and the `sound-bible` feeds the Audio column / native-audio at step 6.
->
-> **Fast path to generation:** the finished shot list imports straight into
-> **vidgen-studio** — *Import storyboard .md* in the Shots panel parses this table
-> into the composer's montage shots (move + beat + aspect/duration), no retyping.
 
 ## Step 0 — brief intake (don't skip)
 
@@ -130,8 +126,7 @@ Sora), and adds seed/frame-chain notes from the Consistency column.
 
 Drive the user's proven backend:
 - **Higgsfield** — `higgsfield generate create <model>` (model is **positional**;
-  `--image` = i2v seed); jam-safe create→poll→download. Wrapper:
-  `studio/pipeline/higgsfield_gen.py` (this repo). See `higgsfield` skill.
+  `--image` = i2v seed); jam-safe create→poll→download. Create the job first and keep its id, then poll. See `higgsfield` skill.
 - **grok CLI** — native image tool for stills/boards.
 - **fal-ai-media** — generated B-roll / alt models.
 - **Remotion / Manim** — for precise text, motion graphics, diagrams (never ask a

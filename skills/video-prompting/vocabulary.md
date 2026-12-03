@@ -1,7 +1,6 @@
 # Vocabulary — ready-made prompt phrases
 
-Every option the vidgen-studio dashboard offers, as plain text, so the skill can
-build the same prompt without the app. Pick at most one phrase from a
+Tested phrases for every part of a prompt. Pick at most one phrase from a
 single-choice group. Use the phrase as written; these wordings were tuned
 against real generations.
 

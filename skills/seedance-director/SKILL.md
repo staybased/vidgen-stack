@@ -1,6 +1,6 @@
 ---
 name: seedance-director
-description: Seedance 2.0 prompt director for HYPERREALISTIC cinematic action video (live-action, never cartoon/2D) and for Seedance product/food/DTC ad clips. Converts plain ideas into production-ready Seedance 2.0 prompts using Snyder / Nolan camera language + anime sakuga action grammar rendered as photoreal physics. Use whenever the user asks for a Seedance 2.0 prompt or mentions Seedance, or wants an action/fight scene, anime action, transformation, POV shot, speed ramp, slow-motion impact, cinematic camera move, Snyder or Nolan style, or sakuga — even "make an AI video prompt" for an action concept on Higgsfield. Also for Seedance product/food/beverage clips and short DTC ads (deconstruct-and-reassemble showcase). Also triggers when chaining clips with @video1 or planning multi-shot Seedance sequences. Pairs with the video-prompting (prompt formula), cinematography (camera/lens/light knowledge), and vidgen-studio (the local prompt composer) — this skill is the Seedance-specific director layer.
+description: Seedance 2.0 prompt director for HYPERREALISTIC cinematic action video (live-action, never cartoon/2D) and for Seedance product/food/DTC ad clips. Converts plain ideas into production-ready Seedance 2.0 prompts using Snyder / Nolan camera language + anime sakuga action grammar rendered as photoreal physics. Use whenever the user asks for a Seedance 2.0 prompt or mentions Seedance, or wants an action/fight scene, anime action, transformation, POV shot, speed ramp, slow-motion impact, cinematic camera move, Snyder or Nolan style, or sakuga — even "make an AI video prompt" for an action concept on Higgsfield. Also for Seedance product/food/beverage clips and short DTC ads (deconstruct-and-reassemble showcase). Also triggers when chaining clips with @video1 or planning multi-shot Seedance sequences. Pairs with the video-prompting (prompt formula), and cinematography (camera/lens/light knowledge) — this skill is the Seedance-specific director layer.
 ---
 
 # Seedance Director
@@ -9,7 +9,7 @@ Turn a plain idea ("a hooded warrior fights a titan on a rooftop, anime-style ac
 
 **Rendering is ALWAYS hyperrealistic live-action.** "Anime" here means the action grammar — choreography, timing, camera aggression, superhuman physics — never cartoon/2D/cel rendering. Every style block carries "no 3D render, no cartoon, no anime art style".
 
-> **Stack context.** This skill assumes Seedance 2.0 is used through the **Higgsfield web UI** (higgsfield.ai/ai/video) — on unlimited plans the API/CLI is blocked for Seedance, so prompts are pasted in by hand. The "one reliable @video1 slot / up to 9 @image slots" reality below is the **web UI**. The **vidgen-studio** app (`studio/` in this repo) composes the prompt; you copy it across. This skill owns the Seedance *director* craft; `video-prompting` owns the universal formula; `cinematography` owns camera/lens/light/stock knowledge; `realism.md`/`genre-packs.md` own the look layers. Cross-link, don't duplicate.
+> **Stack context.** This skill assumes Seedance 2.0 is used through the **Higgsfield web UI** (higgsfield.ai/ai/video) — on unlimited plans the API/CLI is blocked for Seedance, so prompts are pasted in by hand. The "one reliable @video1 slot / up to 9 @image slots" reality below is the **web UI**. This skill owns the Seedance *director* craft; `video-prompting` owns the universal formula; `cinematography` owns camera/lens/light/stock knowledge; `realism.md`/`genre-packs.md` own the look layers. Cross-link, don't duplicate.
 
 > **Seedance 2.5:** this skill was written against 2.0. For 2.5 (30-second takes, timestamps, more references) read `references/seedance-2-5.md` first.
 
@@ -139,4 +139,4 @@ Build every prompt in this stack:
 
 ## Pairs with
 
-`video-prompting` (universal shot-grammar formula, model-aware ordering, packs) · `cinematography` (camera/lens/light/stock/grade knowledge banks) · `vidgen-studio` (`studio/` in this repo — the local composer that builds Seedance prompts).
+`video-prompting` (universal shot-grammar formula, model-aware ordering, packs) · `cinematography` (camera/lens/light/stock/grade knowledge banks).

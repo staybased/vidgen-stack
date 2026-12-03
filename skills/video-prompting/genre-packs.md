@@ -11,10 +11,6 @@ For photoreal genres, the realism spine rides underneath. For **claymation**, th
 pack *replaces* the human-skin part of the spine with clay-material realism (it's
 still a real camera on a real miniature set).
 
-Runnable mirror: `studio/pipeline/packs.py` (this repo)
-(`pack_suffix(name)`, `pack_negatives(name)`, `list_packs()`), wired into
-`prompt.py --pack <name>`. Keep this file and `packs.py` in sync.
-
 ---
 
 ## Fantasy / epic  · Seedance `genre=epic`
@@ -175,7 +171,7 @@ Condensed — each is a swappable suffix on the spine. `M` = material/animation
 (carries a `realism` override replacing human-skin tokens); `P` = photoreal
 (inherits the spine); `S` = director signature (photoreal). All carry per-pack
 **anti-style negatives** (negate the look you bend away from). Full token strings
-live in `packs.py`.
+for every pack are in `pack-strings.md`.
 
 **Photoreal genres/moods (P):**
 - **neonnoir** (`noir`) — color noir: rain-slick neon streets, magenta-cyan practicals, Wong Kar-wai × Blade Runner. *Complements desaturated B&W `noir`.*

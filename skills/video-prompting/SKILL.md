@@ -58,18 +58,16 @@ Two companion files turn "make it more cinematic" into a repeatable recipe:
   (skin pores, lens artifacts, camera weight, motivated light, atmosphere). The
   drop-in *realism suffix* + *anti-AI negative block* live here. Genre-agnostic —
   rides under every shot.
-- **`vocabulary.md`** — every ready-made phrase the dashboard offers (shot
+- **`vocabulary.md`** — every ready-made phrase (shot
   sizes, 26 camera moves, lenses, stocks, light, grades, effects, score), so
-  the same prompt can be built here without the app.
+  each prompt is built from tested wording.
+- **`pack-strings.md`** — the exact suffix and negatives for all 36 packs.
 - **`genre-packs.md`** — **swappable look packs** on top of that spine (33,
   grouped: *photoreal* genres, *material/toy*, *animation/illustrated*, and
   director *signature* looks — e.g. fantasy, action, horror, scifi, noir,
   neon-noir, western, claymation, lego, anime, ghibli, watercolor, comic, ukiyo-e,
   Deakins, Villeneuve, Nolan…). Each = a token set + ready suffix + per-pack
   anti-style negatives + the Seedance `genre` value. One pack per shot.
-
-Runnable mirror: `studio/pipeline/packs.py` in this repo
-(`pack_suffix`, `pack_negatives`, `list_packs`).
 
 ## Camera vocabulary (use the real terms — models are trained on them)
 
@@ -138,10 +136,10 @@ the truth is regime-specific:
   (the realism spine) — which is exactly the bulk that hits the ceiling.
 - **Practice / tooling:** keep an English master prompt (readable, versionable);
   render the verbose **realism payload in Chinese for Chinese-native models only**.
-  `packs.py` ships this: `pack_suffix(name, lang='zh')` /
-  `pack_negatives(name, lang='zh')` swap in `REALISM_SPINE_ZH` /
-  `REALISM_NEGATIVES_ZH`, and `is_chinese_native(model)` gates it. In
-  vidgen-studio it's the **中文 mode** toggle (use with Kling/Seedance/Wan).
+  Ready-made Chinese lines for a person on screen (Kling/Seedance/Wan only):
+  - Capture: `以 35mm 胶片拍摄，35mm 镜头，浅景深`
+  - Realism: `可见的皮肤毛孔与次表面散射，自然的面部不对称，眼神光，面部绒毛，微微的汗光；真实视差，自然运动模糊；克制的电影胶片反差，柔和的光晕`
+  - Negatives: `避免蜡感或塑料感皮肤，避免过度磨皮，避免过度对称，避免人偶式呆滞眼神，避免形变，避免扭曲的手，避免多余手指，避免闪烁，避免过饱和，避免漂浮失重的运动，避免CGI塑料光泽`
 
 ## Negative / stability terms
 
@@ -216,7 +214,7 @@ community testing. Ranked by impact:
    muddies output.
 10. **Ref-image mode:** when you attach an i2v seed, put appearance in the *image*
     and keep the *text* to camera + action only — repeating looks in text causes
-    morphing. (In vidgen-studio: toggle realism off when seeding.)
+    morphing. So drop the realism detail line when seeding.
 
 ### Model-aware token order (NOT one universal order)
 
@@ -264,7 +262,7 @@ movement` explicitly or it drifts.
 4. **Cheap pass first** (fast, 720p, 5s) → judge → fix the prompt → final pass.
 5. **Drive it** via the user's installed paths:
    - Higgsfield CLI — model is a **positional** arg; `--image` = i2v seed;
-     jam-safe create→poll→download. Wrapper: `studio/pipeline/higgsfield_gen.py` (this repo).
+     jam-safe create→poll→download. Always create the job first and keep its id, then poll; a wait that times out loses the job.
    - `higgsfield` / `fal-ai-media` skills for MCP paths; `ai-ugc-ads`,
      `faceless-shorts` for assembled output.
 6. **Triage before posting** with a virality predictor / your eye; then
