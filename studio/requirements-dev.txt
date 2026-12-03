@@ -1,0 +1,3 @@
+# Dev/test deps (the runtime needs only requirements.txt). Run: python3 -m pytest
+pytest>=8.0
+httpx>=0.27   # fastapi TestClient (upload endpoint tests)

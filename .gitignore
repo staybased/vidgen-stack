@@ -1,0 +1,37 @@
+# added during infra stocktake 2026-07-31
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.next/
+dist/
+build/
+target/
+.cache/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+# heavy artifacts — track source, not output
+models/
+checkpoints/
+*.safetensors
+*.ckpt
+*.pth
+*.bin
+*.mp4
+*.mov
+*.webm
+*.wav
+*.zip
+*.tar.gz
+*.sqlite
+*.db
+
+# local runtime data
+studio/uploads/
+studio/outputs/
+.pytest_cache/

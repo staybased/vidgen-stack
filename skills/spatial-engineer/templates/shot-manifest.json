@@ -1,0 +1,175 @@
+{
+  "$schema_note": "spatial-engineer output contract. One manifest per spatial bible. Each shot record points to its rendered control frames + the resolved camera params + the ONE move, so video-prompting / seedance-director / higgsfield i2v know which still to seed and how to describe the motion. Filled with the temple-courtyard worked example (4 shots). Replace with your set.",
+  "bible": "spatial-bible-temple-courtyard.md",
+  "set": "temple-courtyard",
+  "build_method": "threejs-greybox",
+  "scene_file": "greybox-scene.html",
+  "world_convention": { "up": "+Y", "north": "+Z", "east": "+X", "handedness": "right" },
+  "scale": { "cell_meters": 2.0, "room_m": { "width_ew": 20, "depth_ns": 16, "wall_height": 4 } },
+  "delivery_aspect": "9:16",
+  "sensor_mm": { "width": 36, "height": 24 },
+  "light_lock": "warm key from the background (north); cool dusk fill from screen-left (west); constant across all shots",
+  "credit_note": "All frames below are FREE local Three.js renders. No Higgsfield credits spent. generate_3d was NOT used (no hero prop). Video generation is a separate, human-triggered step.",
+  "shots": [
+    {
+      "shot_id": "S1-establish",
+      "beat": "arrive",
+      "frames": {
+        "init": "S1-establish/init.png",
+        "first": "S1-establish/init.png",
+        "last": null,
+        "depth": null,
+        "edge": null
+      },
+      "camera": {
+        "mark": "C1",
+        "grid_pos": "gate (south), center",
+        "position": [0, 0.5, -7.6],
+        "lookAt": [0, 1.6, 5],
+        "fov_h_deg": 74,
+        "fov_v_deg": 106.5,
+        "height_word": "low",
+        "lens_word": "wide",
+        "facing": "north (looking toward the shrine)",
+        "axis_side": "on-axis"
+      },
+      "move": {
+        "name": "static",
+        "rhythm": null,
+        "start_mark": "C1",
+        "end_mark": "C1",
+        "clause": "locked off, no movement"
+      },
+      "blocking": {
+        "subject": "hooded figure enters at the gate, back to camera, steps in",
+        "screen_dir": "moving away, screen-center",
+        "fg": "worn flagstones",
+        "mg": "gate arch / figure",
+        "bg": "lit shrine steps"
+      },
+      "aspect": "9:16",
+      "handoff": "i2v init = init.png; static shot, no last frame"
+    },
+    {
+      "shot_id": "S2-approach",
+      "beat": "approach",
+      "frames": {
+        "init": "S2-approach/first.png",
+        "first": "S2-approach/first.png",
+        "last": "S2-approach/last.png",
+        "depth": null,
+        "edge": null
+      },
+      "camera": {
+        "mark": "C2",
+        "grid_pos": "mid-courtyard, center",
+        "position": [0, 1.6, -4],
+        "lookAt": [0, 1.4, 7],
+        "fov_h_deg": 54,
+        "fov_v_deg": 78.7,
+        "height_word": "eye-level",
+        "lens_word": "wide-normal",
+        "facing": "north",
+        "axis_side": "on-axis"
+      },
+      "move": {
+        "name": "push-in",
+        "rhythm": "slow",
+        "start_mark": "C2",
+        "end_mark": "C2-end",
+        "start_pos": [0, 1.6, -4],
+        "end_pos": [0, 1.6, -1],
+        "clause": "camera physically travels toward the shrine, following the figure from behind, holding her center-frame"
+      },
+      "blocking": {
+        "subject": "figure walks gate -> well, back to camera",
+        "screen_dir": "moving away, screen-center",
+        "fg": "dust motes",
+        "mg": "figure",
+        "bg": "well + shrine"
+      },
+      "aspect": "9:16",
+      "handoff": "i2v init = first.png; first+last interpolation = first.png / last.png (Kling O1 / Veo S-E / Pika Pikaframes / Wan first-last)"
+    },
+    {
+      "shot_id": "S3-look",
+      "beat": "look",
+      "frames": {
+        "init": "S3-look/init.png",
+        "first": "S3-look/init.png",
+        "last": null,
+        "depth": null,
+        "edge": null
+      },
+      "camera": {
+        "mark": "C3",
+        "grid_pos": "well, center",
+        "position": [0, 1.6, -2],
+        "lookAt": [0, 1.4, 7],
+        "fov_h_deg": 50,
+        "fov_v_deg": 73.6,
+        "height_word": "eye-level",
+        "lens_word": "normal",
+        "facing": "north",
+        "axis_side": "on-axis"
+      },
+      "move": {
+        "name": "static",
+        "rhythm": null,
+        "start_mark": "C3",
+        "end_mark": "C3",
+        "clause": "locked off, no movement"
+      },
+      "blocking": {
+        "subject": "figure stops at the well, tilts head up to look toward the shrine",
+        "screen_dir": "gaze toward frame-top/north, away",
+        "fg": "well rim",
+        "mg": "figure",
+        "bg": "lit shrine"
+      },
+      "aspect": "9:16",
+      "handoff": "i2v init = init.png; static shot, no last frame"
+    },
+    {
+      "shot_id": "S4-reach",
+      "beat": "reach the shrine",
+      "frames": {
+        "init": "S4-reach/first.png",
+        "first": "S4-reach/first.png",
+        "last": "S4-reach/last.png",
+        "depth": null,
+        "edge": null
+      },
+      "camera": {
+        "mark": "C4",
+        "grid_pos": "well, center",
+        "position": [0, 0.6, -1.5],
+        "lookAt": [0, 1.6, 7],
+        "fov_h_deg": 50,
+        "fov_v_deg": 73.6,
+        "height_word": "low",
+        "lens_word": "normal",
+        "facing": "north",
+        "axis_side": "on-axis"
+      },
+      "move": {
+        "name": "push-in",
+        "rhythm": "slow",
+        "start_mark": "C4",
+        "end_mark": "C4-end",
+        "start_pos": [0, 0.6, -1.5],
+        "end_pos": [0, 0.6, 1.5],
+        "clause": "camera physically travels low toward the shrine as the figure reaches the steps"
+      },
+      "blocking": {
+        "subject": "figure walks well -> shrine base, steps up onto the first stone step",
+        "screen_dir": "moving away, screen-center",
+        "fg": "well",
+        "mg": "figure",
+        "bg": "shrine steps"
+      },
+      "aspect": "9:16",
+      "handoff": "i2v init = first.png; first+last interpolation = first.png / last.png"
+    }
+  ]
+}

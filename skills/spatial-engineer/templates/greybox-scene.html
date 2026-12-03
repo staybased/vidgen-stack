@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spatial Engineer — Greybox</title>
+<style>
+  /* Full-bleed so a screenshot == the control frame. No chrome, no scrollbars. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #1a1a1a; overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+  /* Tiny HUD, hidden when ?hud=0 (default off for clean control-frame capture). */
+  #hud {
+    position: fixed; left: 10px; top: 10px; z-index: 10;
+    font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #cfcfcf; background: rgba(0,0,0,.55); padding: 6px 9px;
+    border-radius: 6px; pointer-events: none; white-space: pre; display: none;
+  }
+  /* Render flag the harness can poll: becomes "ready" after the double-rAF paint. */
+  #ready { position: fixed; width: 1px; height: 1px; left: -10px; top: -10px; }
+</style>
+<!-- Pin a specific three.js build. esm.sh is a stable ESM CDN that serves a
+     full module graph; the importmap lets the bare specifier `three` resolve. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://esm.sh/three@0.160.1"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud"></div>
+<div id="ready" data-state="loading"></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ============================================================================
+ * SCENE SPEC — edit this block, nothing else.
+ * One greybox = one location. Units are METERS, world is Y-up, right-handed.
+ * Compass convention used here: NORTH = +Z, EAST = +X, UP = +Y.
+ * (so "looking north" => the camera looks toward +Z).
+ * Pre-filled with the spatial-architect "temple courtyard" worked example:
+ *   ~20m (E-W) x 16m (N-S), shrine on the north wall (BG), well center (MG),
+ *   gate on the south wall (FG), brazier center-north (warm key, BG).
+ * Reuse this SAME spec across every shot of the set — only the camera changes.
+ * ========================================================================== */
+const SCENE = {
+  name: 'temple-courtyard',
+  // Floor footprint, centered on the origin. width = E-W (X), depth = N-S (Z).
+  room: { width: 20, depth: 16, wallHeight: 4 },
+  // Delivery aspect of the control frame: '9:16' (shorts) or '16:9' (wide).
+  // i2v models inherit the init frame's aspect — set this to your target.
+  aspect: '9:16',
+  // Flat-shaded grey boxes. position = CENTER [x,y,z], size = [w,h,d] in meters.
+  // Light, dark, and a mid grey help depth read in a flat render.
+  props: [
+    // North wall + the lit shrine block (BG). Sits at the far +Z edge.
+    { id: 'north-wall', position: [0, 2, 8],   size: [20, 4, 0.4], tone: 0.42 },
+    { id: 'shrine',     position: [0, 1.4, 7], size: [4, 2.8, 1.2], tone: 0.72 },
+    { id: 'shrine-step',position: [0, 0.25, 6], size: [5, 0.5, 0.8], tone: 0.6 },
+    { id: 'brazier',    position: [0, 0.9, 6.2], size: [0.5, 1.8, 0.5], tone: 0.5 },
+    // Side walls (E and W). Thin slabs running N-S.
+    { id: 'east-wall',  position: [10, 2, 0],  size: [0.4, 4, 16], tone: 0.34 },
+    { id: 'west-wall',  position: [-10, 2, 0], size: [0.4, 4, 16], tone: 0.34 },
+    // The well, dead-center (MG).
+    { id: 'well',       position: [0, 0.5, 0], size: [1.6, 1.0, 1.6], tone: 0.55 },
+    // South wall with a gate gap (FG). Two posts flank the opening.
+    { id: 'gate-post-w',position: [-2.5, 1.6, -8], size: [5, 3.2, 0.4], tone: 0.4 },
+    { id: 'gate-post-e',position: [2.5, 1.6, -8],  size: [5, 3.2, 0.4], tone: 0.4 },
+    { id: 'gate-arch',  position: [0, 3.4, -8],    size: [5, 0.6, 0.4], tone: 0.4 },
+    // A stand-in figure (a capsule-ish box) so blocking + scale read. ~1.8m tall.
+    // Move this per shot to match the actor mark (A1 gate -5.5, A2 well 0, A3 shrine 5).
+    // Default = A1 (just inside the gate, FG) for the establishing shot.
+    { id: 'figure',     position: [0, 0.9, -5.5], size: [0.5, 1.8, 0.4], tone: 0.85 },
+  ],
+  // Camera marks. ONE per shot. height/angle/lens already converted to numbers
+  // by the camera-mapping reference (height -> y meters, lens -> fovDeg horizontal).
+  // fovDeg here is HORIZONTAL; the page converts it to three.js vertical fov
+  // using the chosen aspect. lookAt is the world point the lens is aimed at.
+  // For a moving shot, give a second mark for the END pose (e.g. C2-end) and
+  // screenshot both => first+last interpolation frames.
+  marks: [
+    { name: 'C1-establish', position: [0, 0.5, -7.6], lookAt: [0, 1.6, 5], fovDeg: 74 },   // gate, low, wide, looking N
+    { name: 'C2-approach',  position: [0, 1.6, -4],   lookAt: [0, 1.4, 7], fovDeg: 54 },   // mid, eye-level, normal-wide, push start
+    { name: 'C2-approach-end', position: [0, 1.6, -1], lookAt: [0, 1.4, 7], fovDeg: 54 },  // push end (last frame)
+    { name: 'C3-look',      position: [0, 1.6, -2],   lookAt: [0, 1.4, 7], fovDeg: 50 },   // well, eye-level, normal
+    { name: 'C4-reach',     position: [0, 0.6, -1.5], lookAt: [0, 1.6, 7], fovDeg: 50 },   // low push toward shrine
+  ],
+};
+
+/* ====================== END SCENE SPEC. Engine below. ====================== */
+
+const ASPECTS = { '9:16': 9 / 16, '16:9': 16 / 9, '1:1': 1, '4:5': 4 / 5, '3:4': 3 / 4 };
+
+function aspectRatio(spec) {
+  return ASPECTS[spec.aspect] ?? (window.innerWidth / window.innerHeight);
+}
+
+// Horizontal FOV (deg) -> three.js VERTICAL FOV (deg) for a given aspect.
+// vFOV = 2*atan( tan(hFOV/2) / aspect ).
+function hFovToVFov(hFovDeg, aspect) {
+  const h = (hFovDeg * Math.PI) / 180;
+  const v = 2 * Math.atan(Math.tan(h / 2) / aspect);
+  return (v * 180) / Math.PI;
+}
+
+function greyMaterial(tone = 0.5) {
+  // Lambert reacts to lights so faces shade differently => depth + form read,
+  // while staying untextured/greybox. tone biases the base grey.
+  const c = Math.max(0, Math.min(1, tone));
+  return new THREE.MeshLambertMaterial({ color: new THREE.Color(c, c, c) });
+}
+
+function buildScene(spec) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a1a1a);
+
+  // Ground plane (slightly darker than mid so props pop).
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(spec.room.width + 8, spec.room.depth + 8),
+    greyMaterial(0.28)
+  );
+  floor.rotation.x = -Math.PI / 2;
+  scene.add(floor);
+
+  // Faint grid on the floor for scale legibility (helps the eye, harmless in capture).
+  const grid = new THREE.GridHelper(
+    Math.max(spec.room.width, spec.room.depth) + 8,
+    Math.max(spec.room.width, spec.room.depth) + 8,
+    0x333333, 0x2a2a2a
+  );
+  grid.position.y = 0.01;
+  scene.add(grid);
+
+  // Props.
+  for (const p of spec.props) {
+    const [w, h, d] = p.size;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), greyMaterial(p.tone ?? 0.5));
+    mesh.position.set(p.position[0], p.position[1], p.position[2]);
+    mesh.name = p.id;
+    scene.add(mesh);
+  }
+
+  // Flat-ish lighting so faces shade for depth, but nothing is crushed to black.
+  // Hemisphere = soft ambient fill; one directional key from the BG/north + slight
+  // up so the "warm key from the background" reads as a brightening toward +Z.
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 0.85);
+  key.position.set(2, 6, 8); // from north/up — matches "warm key from the background"
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.35);
+  fill.position.set(-6, 3, -4); // cool dusk fill from screen-left/west
+  scene.add(fill);
+
+  return scene;
+}
+
+function selectMark(spec) {
+  const params = new URLSearchParams(window.location.search);
+  // ?mark=N selects by index; ?mark=name selects by name. No param => overview.
+  const raw = params.get('mark');
+  if (raw === null) return null;
+  const byIndex = Number.parseInt(raw, 10);
+  if (!Number.isNaN(byIndex) && spec.marks[byIndex]) return spec.marks[byIndex];
+  const byName = spec.marks.find((m) => m.name === raw);
+  return byName ?? spec.marks[0] ?? null;
+}
+
+function overviewCamera(spec, aspect) {
+  // 3/4 bird's-eye when no ?mark is given, so the page always renders SOMETHING.
+  const cam = new THREE.PerspectiveCamera(45, aspect, 0.05, 500);
+  const span = Math.max(spec.room.width, spec.room.depth);
+  cam.position.set(span * 0.9, span * 0.9, -span * 1.1);
+  cam.lookAt(0, 1, 0);
+  return cam;
+}
+
+function markCamera(mark, aspect) {
+  const vFov = hFovToVFov(mark.fovDeg, aspect);
+  const cam = new THREE.PerspectiveCamera(vFov, aspect, 0.05, 500);
+  cam.position.set(mark.position[0], mark.position[1], mark.position[2]);
+  cam.lookAt(mark.lookAt[0], mark.lookAt[1], mark.lookAt[2]);
+  return cam;
+}
+
+function layoutRenderer(renderer, aspect) {
+  // Letterbox the canvas to the delivery aspect, centered, so the rendered image
+  // IS the target frame. The harness can screenshot the canvas element directly,
+  // or full-page (the canvas is centered on a neutral backdrop).
+  const winW = window.innerWidth, winH = window.innerHeight;
+  let w = winW, h = Math.round(winW / aspect);
+  if (h > winH) { h = winH; w = Math.round(winH * aspect); }
+  renderer.setSize(w, h, false);
+  const c = renderer.domElement;
+  c.style.position = 'absolute';
+  c.style.left = `${Math.round((winW - w) / 2)}px`;
+  c.style.top = `${Math.round((winH - h) / 2)}px`;
+}
+
+function main() {
+  const spec = SCENE;
+  const aspect = aspectRatio(spec);
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true, // REQUIRED for reliable toDataURL / screenshot
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  document.getElementById('app').appendChild(renderer.domElement);
+
+  const scene = buildScene(spec);
+  const mark = selectMark(spec);
+
+  let camera = mark ? markCamera(mark, aspect) : overviewCamera(spec, aspect);
+
+  const hud = document.getElementById('hud');
+  if (new URLSearchParams(window.location.search).get('hud') === '1') {
+    hud.style.display = 'block';
+    hud.textContent = mark
+      ? `${spec.name}\nmark: ${mark.name}\npos: [${mark.position.join(', ')}]\nlookAt: [${mark.lookAt.join(', ')}]\nhFOV: ${mark.fovDeg}°  vFOV: ${hFovToVFov(mark.fovDeg, aspect).toFixed(1)}°\naspect: ${spec.aspect}`
+      : `${spec.name}\nOVERVIEW (no ?mark=N)`;
+  }
+
+  function resize() {
+    layoutRenderer(renderer, aspect);
+    camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  }
+  window.addEventListener('resize', resize);
+
+  layoutRenderer(renderer, aspect);
+  renderer.render(scene, camera);
+
+  // Double-rAF guarantees the frame actually painted before a capture harness
+  // reads it (avoids the classic blank/white WebGL screenshot). We also flip a
+  // DOM flag + expose a global so Playwright can wait deterministically.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      renderer.render(scene, camera);
+      const flag = document.getElementById('ready');
+      flag.dataset.state = 'ready';
+      window.__greyboxReady = true;
+    });
+  });
+
+  // Expose a manual capture helper (returns a PNG data URL of the canvas).
+  window.captureFrame = () => renderer.domElement.toDataURL('image/png');
+}
+
+main();
+</script>
+</body>
+</html>
